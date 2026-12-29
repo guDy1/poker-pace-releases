@@ -74,7 +74,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
           {
             if [ -n "$last_sha" ] && git -C src cat-file -e "$last_sha" 2>/dev/null; then
-              git -C src log --no-merges --format='- %s' "$last_sha..$sha"
+              git -C src log --no-merges --format='- %s' "$last_sha..$sha" -- . ':!*.md' ':!tests'
             else
               git -C src log --no-merges --format='- %s' -n 1 "$sha"
             fi
