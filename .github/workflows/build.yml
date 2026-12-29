@@ -10,7 +10,7 @@ name: Build and release
 on:
   schedule:
     # Off the round minutes, when GitHub delays or drops scheduled runs the most.
-    - cron: "2-59/5 * * * *"
+    - cron: "3-58/5 * * * *"
   workflow_dispatch:
     inputs:
       force:
